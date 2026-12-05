@@ -6,16 +6,9 @@ TomoFM reconstructs the elevation support of urban scatterers from registered mu
 
 This repository provides the **inference implementation for the 4.83M-parameter Elevation DiT student**. The student estimates elevation support in one forward pass. Scene reconstruction also uses a spatial encoder and two support prediction heads.
 
-```mermaid
-flowchart LR
-    SLC["Registered complex SLC stack"] --> A["Complex adjoint projection"]
-    A --> D["Elevation DiT"]
-    SLC --> S["Spatial features and observation similarity"]
-    D --> F["Eight-neighbor fusion"]
-    S --> F
-    F --> H["Precision and completion heads"]
-    H --> P["Complex coefficient fit and 3D mapping"]
-```
+![TomoFM framework showing data inputs, geometry-conditioned elevation pretraining, self-supervised spatial pretraining, feature fusion, and 3D reconstruction](assets/tomofm-framework.png)
+
+*Figure 3 from the TomoFM manuscript. Panels (d) and (e) show feature extraction, support prediction, and 3D reconstruction.*
 
 ## Installation
 

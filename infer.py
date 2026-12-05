@@ -1,4 +1,4 @@
-"""Run the 4.83M student on profiles or a registered multipass scene."""
+"""Run the 4.83M student on profiles or a registered multipass scene. """
 
 import argparse
 import json

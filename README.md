@@ -1,22 +1,22 @@
-# TomoFM
+# TomoFlex
 
-**A TomoSAR foundation model for urban 3D reconstruction with variable pass counts and acquisition geometries**
+**A unified framework for 3D urban TomoSAR reconstruction across pass counts and acquisition geometries**
 
-TomoFM reconstructs the elevation support of urban scatterers from registered multi-pass complex SAR observations. It projects observations from different acquisition geometries onto a common elevation grid, estimates elevation support with an Elevation Diffusion Transformer (Elevation DiT), and combines the responses of eight neighboring pixels using spatial features and complex observation similarity. The selected elevation bins are then used to estimate complex scattering coefficients and form a 3D point cloud.
+TomoFlex maps registered multi-pass SAR observations to a common elevation grid using the acquisition geometry. Its 4.83M-parameter Elevation DiT student estimates an elevation profile in one forward pass. For scene reconstruction, a spatial encoder and two support heads combine neighboring observations to recover a 3D point cloud.
 
-This repository provides the **inference implementation for the 4.83M-parameter Elevation DiT student**. The student estimates elevation support in one forward pass. Scene reconstruction also uses a spatial encoder and two support prediction heads.
+![TomoFlex overview showing elevation estimation, spatial encoding, neighborhood fusion and reconstruction](assets/tomoflex-framework.png)
 
-![TomoFM framework showing data inputs, geometry-conditioned elevation pretraining, self-supervised spatial pretraining, feature fusion, and 3D reconstruction](assets/tomofm-framework.png)
+*Figure 3. The inference path in panels (d) and (e) combines neighboring elevation profiles and maps the detected scatterers to 3D.*
 
-*Figure 3 from the TomoFM manuscript. Panels (d) and (e) show feature extraction, support prediction, and 3D reconstruction.*
+This repository contains inference code only. You need compatible local checkpoints. Training scripts, model weights and datasets are not distributed here.
 
 ## Installation
 
 Use Python 3.9 or later and install the Python dependencies from the repository root. For GPU inference, use a CUDA-enabled PyTorch build.
 
 ```bash
-git clone https://github.com/SihaoDong/TomoFM.git
-cd TomoFM
+git clone https://github.com/SihaoDong/TomoFlex.git
+cd TomoFlex
 python -m pip install -r requirements.txt
 python infer.py --help
 ```
@@ -27,10 +27,12 @@ Set `--weights-dir` to the directory containing your compatible local checkpoint
 
 | Filename | Used by |
 | --- | --- |
-| `tomofm_4.83m.pt` | Elevation profiles and scene reconstruction |
+| `tomoflex_4.83m.pt` | Elevation profiles and scene reconstruction |
 | `spatial_encoder.pt` | Scene reconstruction |
 | `precision_head.pt` | Scene reconstruction |
 | `completion_head.pt` | Scene reconstruction with `--max-extra 1` |
+
+The CLI also recognizes the previous student filename if the new one is absent.
 
 ## Elevation profiles
 

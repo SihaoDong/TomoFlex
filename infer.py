@@ -8,9 +8,9 @@ import numpy as np
 import torch
 from scipy.io import loadmat
 
-from tomofm.geometry import HEIGHT_GRID_M
-from tomofm.networks import ElevationDiT
-from tomofm.reconstruction import load_network, profile_inference, scene_inference
+from tomoflex.geometry import HEIGHT_GRID_M
+from tomoflex.networks import ElevationDiT
+from tomoflex.reconstruction import load_network, profile_inference, scene_inference
 
 
 def positive_int(raw):
@@ -37,7 +37,7 @@ def arguments():
     shared.add_argument("--precision", choices=("auto", "fp32", "bf16"), default="auto")
     shared.add_argument("--batch-size", type=positive_int, default=32, help="elevation model batch size")
     shared.add_argument("--weights-dir", type=Path, required=True,
-                        help="directory containing local TomoFM checkpoints")
+                        help="directory containing local TomoFlex checkpoints")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("profiles", parents=[shared], help="estimate relative support across the elevation bins")
@@ -73,7 +73,11 @@ def run():
         if ("height_grid_m" in data
                 and not np.array_equal(np.asarray(data["height_grid_m"]).reshape(-1), HEIGHT_GRID_M)):
             raise ValueError("this checkpoint uses 100 bins at 0, 2, …, 198 metres")
-        student = load_network(ElevationDiT(), args.weights_dir / "tomofm_4.83m.pt", device)
+        checkpoint = args.weights_dir / "tomoflex_4.83m.pt"
+        legacy = args.weights_dir / "tomofm_4.83m.pt"
+        if not checkpoint.is_file() and legacy.is_file():
+            checkpoint = legacy
+        student = load_network(ElevationDiT(), checkpoint, device)
         if args.mode == "profiles":
             scores = profile_inference(data["y"], data["A"], student, device, args.batch_size, bf16)
             result = dict(scores=scores, height_grid_m=HEIGHT_GRID_M)

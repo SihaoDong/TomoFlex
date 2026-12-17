@@ -1,4 +1,4 @@
-"""Inference architectures with the original TomoFM checkpoint keys."""
+"""Inference architectures with the original TomoFlex checkpoint keys."""
 
 import torch
 from torch import nn

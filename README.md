@@ -12,11 +12,9 @@ This repository contains inference code only. You need compatible local checkpoi
 
 ## Installation
 
-Use Python 3.9 or later and install the Python dependencies from the repository root. For GPU inference, use a CUDA-enabled PyTorch build.
+Clone this repository using the **Code** menu, then run the following commands in the repository root with Python 3.9 or later. For GPU inference, use a CUDA-enabled PyTorch build.
 
 ```bash
-git clone https://github.com/SihaoDong/TomoFlex.git
-cd TomoFlex
 python -m pip install -r requirements.txt
 python infer.py --help
 ```
